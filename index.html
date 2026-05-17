@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartRecipe Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <section class="auth-screen" id="auth-screen">
+      <div class="auth-panel">
+        <div class="brand">
+          <h1>SmartRecipe Hub</h1>
+        </div>
+
+        <form class="auth-form" id="sign-in-form">
+          <h2>Sign In</h2>
+          <label>Email</label>
+          <input type="email" id="sign-in-email" required placeholder="you@example.com" />
+          <label>Password</label>
+          <input type="password" id="sign-in-password" required placeholder="Enter password" />
+          <div class="auth-links">
+            <button type="button" class="btn btn-link" id="forgot-password">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <p class="form-toggle">
+            New to SmartRecipe?
+            <span id="signup-text" style="color:#16a34a; cursor:pointer; font-weight:600;">
+              Sign up
+            </span>
+          </p>
+        </form>
+
+        <form class="auth-form hidden" id="sign-up-form">
+          <h2>Sign Up</h2>
+          <label>Name</label>
+          <input type="text" id="sign-up-name" required placeholder="Your name" />
+          <label>Email</label>
+          <input type="email" id="sign-up-email" required placeholder="you@example.com" />
+          <label>Password</label>
+          <input type="password" id="sign-up-password" required placeholder="Create password" />
+          <button type="submit" class="btn btn-primary">Create Account</button>
+          <p class="form-toggle">Already registered? <button type="button" id="show-signin">Sign in</button></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="app-screen hidden" id="app-screen">
+      <header class="app-header">
+        <div class="brand-section">
+          <h1>SmartRecipe Hub</h1>
+          <p id="welcome-text" class="welcome-text">Welcome back!</p>
+        </div>
+        <nav class="main-nav">
+          <button class="nav-btn active" id="nav-home">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Home
+          </button>
+          <button class="nav-btn" id="nav-wishlist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Wishlist
+          </button>
+          <button class="nav-btn" id="nav-saved">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 21 7 13"/></svg>
+            Saved
+          </button>
+          <button class="nav-btn" id="nav-cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Cart <span id="cart-badge" class="badge"></span>
+          </button>
+          <button class="nav-btn" id="nav-orders">
+           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+           </svg>
+
+           Orders
+           <span id="orders-badge" class="badge">0</span>
+          </button>
+        </nav>
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="sign-out">Sign Out</button>
+        </div>
+      </header>
+
+      <!-- HOME VIEW -->
+      <div id="home-view" class="view-section active-view">
+        <section class="search-panel">
+          <div class="search-box">
+            <input type="search" id="recipe-search" placeholder="Search recipes like Arrabiata, Chicken, Cake..." />
+            <button class="btn btn-primary" id="search-button">Search</button>
+          </div>
+          <button class="btn btn-accent" id="random-button">Get Random Recipe</button>
+        </section>
+
+        <section class="recipe-grid-section">
+          <div class="section-header">
+            <h2>Available Recipes</h2>
+            <span id="results-info"></span>
+          </div>
+          <div class="recipe-grid" id="recipe-grid"></div>
+        </section>
+      </div>
+
+      <!-- WISHLIST VIEW -->
+      <div id="wishlist-view" class="view-section hidden">
+        <div class="view-header">
+          <h2>My Wishlist</h2>
+        </div>
+        <div id="wishlist-list" class="collection-grid"></div>
+      </div>
+
+      <!-- SAVED VIEW -->
+      <div id="saved-view" class="view-section hidden">
+        <div class="view-header">
+          <h2>All Saved Recipes</h2>
+          <button class="btn btn-secondary" id="save-all-saved-images" type="button">Save All Images</button>
+        </div>
+        <div id="saved-list" class="collection-grid"></div>
+      </div>
+
+      <!-- DATABASE VIEW -->
+      <div id="database-view" class="view-section hidden">
+        <div class="view-header">
+          <h2>Database Management</h2>
+          <button class="btn btn-primary" id="export-data" type="button">Export All Data</button>
+          <button class="btn btn-secondary" id="view-all-data" type="button">View All Data</button>
+        </div>
+        <div id="database-content" class="database-content"></div>
+      </div>
+
+      <!-- ORDERS VIEW -->
+      <div id="orders-view" class="view-section hidden">
+        <div class="view-header">
+          <h2>My Orders</h2>
+        </div>
+        <div id="orders-list" class="collection-list-wide"></div>
+      </div>
+
+      <!-- CART VIEW -->
+      <div id="cart-view" class="view-section hidden">
+        <div class="view-header">
+          <h2>My Cart</h2>
+        </div>
+        <div class="cart-container">
+          <div id="cart-list" class="collection-list-wide"></div>
+          <div class="cart-summary-box">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+              <span>Items:</span>
+              <strong id="cart-item-count">0</strong>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total Amount:</span>
+              <strong id="cart-total">&#8377;0.00</strong>
+            </div>
+            <button class="btn btn-primary full-width" id="checkout-button">Proceed to Checkout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHECKOUT VIEW -->
+      <div id="checkout-view" class="view-section hidden">
+        <div class="checkout-container">
+          <div class="checkout-steps">
+            <div class="step active" id="step-address">1. Delivery Address</div>
+            <div class="step" id="step-payment">2. Payment</div>
+          </div>
+          
+          <div id="address-form-container">
+            <h2>Delivery Details</h2>
+            <form id="address-form" class="address-form">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="checkout-name" required placeholder="John Doe" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="checkout-phone" required placeholder="9876543210" pattern="[0-9]{10}" title="10 digit mobile number" />
+              </div>
+              <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea id="checkout-address" required placeholder="123 Main Street, City..." rows="3"></textarea>
+              </div>
+              <div class="checkout-action-row">
+                <button type="button" class="btn btn-secondary back-to-cart-btn" id="back-to-cart" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd;">Back to Cart</button>
+                <button type="submit" class="btn btn-primary">Confirm Order</button>
+              </div>
+            </form>
+          </div>
+          <div id="payment-form-container" class="hidden">
+            <div class="payment-header">
+              <div class="logo-area">
+                <div class="sr-logo">SR</div>
+                <div>
+                  <h3>SmartRecipeHub</h3>
+                  <p class="trusted-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="#16a34a"><path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm-2 16l-4-4 1.41-1.41L10 15.17l6.59-6.59L18 10l-8 8z"/></svg> Razorpay Trusted Business</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="payment-body">
+              <div class="payment-options-title">
+                <h4>Payment Options</h4>
+                <div class="user-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              </div>
+              
+              <div class="upi-section">
+                <div class="upi-header">
+                  <span>UPI QR</span>
+                  <span class="timer">&#9201; 11:53</span>
+                </div>
+                <div class="qr-box">
+                  <img src="qr.png" alt="UPI QR Code" id="upi-qr-image" />
+                  <div class="qr-instructions">
+                    <p style="color: #b91c1c; font-size: 0.85rem; margin-bottom: 8px;">*Demo Mode: Real banking apps will reject this dummy QR. Click Simulate below.</p>
+                    <p>Scan the QR using any UPI App</p>
+                    <div class="upi-logos">
+                      <span class="upi-logo pop">pop</span>
+                      <span class="upi-logo gpay">GPay</span>
+                      <span class="upi-logo cred">CRED</span>
+                      <span class="upi-logo pe">Pe</span>
+                      <span class="upi-logo pay">pay</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="all-payment-options">
+                <p>All Payment Options</p>
+                <div class="pay-option">
+                  <span>&#128340; Pay Later</span>
+                  <span>&#x2304;</span>
+                </div>
+                <div class="pay-option">
+                  <span>&#x26A1; UPI</span>
+                  <span>&#x203A;</span>
+                </div>
+              </div>
+
+              <div class="checkout-action-row" style="margin-top: 1rem;">
+                <button type="button" class="btn btn-secondary" id="back-to-address">Back</button>
+                <button type="button" class="btn btn-primary" id="complete-payment">Simulate Scan & Pay (<span id="pay-amount-btn">&#8377;0.00</span>)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS VIEW -->
+      <div id="success-view" class="view-section hidden">
+        <div class="success-container">
+          <div class="success-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h2>Your Order is Successfully Placed!</h2>
+          <p>Thank you for ordering from SmartRecipe Hub.</p>
+          <div class="success-order-summary">
+            <h3>Items Ordered</h3>
+            <div id="success-order-list" class="collection-list-wide"></div>
+          </div>
+          <div class="success-actions">
+            <button class="btn btn-secondary" id="success-home-btn">Go to Home</button>
+            <button class="btn btn-primary" id="success-orders-btn" style="margin-left: 12px;">View My Orders</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-overlay hidden" id="recipe-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-modal" aria-label="Close">&times;</button>
+      <div class="modal-image" id="modal-image"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-name">Recipe Name</h2>
+          <span class="price-tag" id="modal-price">&#8377;0.00</span>
+        </div>
+        <div class="meta-row">
+          <span id="modal-category"></span>
+        </div>
+        <h3>Ingredients</h3>
+        <ul class="ingredient-list" id="modal-ingredients"></ul>
+        <h3>Instructions</h3>
+        <p id="modal-instructions"></p>
+        <h3 id="video-recipe-title">Video Recipe</h3>
+        <a id="youtube-link" href="#" target="_blank" style="color: #16a34a; text-decoration: none; font-weight: 600;">Watch the video on YouTube</a>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="save-button">Save Recipe</button>
+          <button class="btn btn-accent" id="add-cart-button">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="password-reset-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="cancel-reset" aria-label="Close">&times;</button>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Forgot password</h2>
+        </div>
+        <label for="reset-email-display">Email</label>
+        <input type="email" id="reset-email-display" placeholder="you@example.com" autocomplete="email" />
+        <label for="reset-password">New password</label>
+        <input type="password" id="reset-password" placeholder="Create new password" autocomplete="new-password" />
+        <label for="reset-password-confirm">Confirm new password</label>
+        <input type="password" id="reset-password-confirm" placeholder="Confirm new password" autocomplete="new-password" />
+        <div class="reset-actions">
+          <button type="button" class="btn btn-primary" id="reset-password-button">Update password</button>
+          <button type="button" class="btn btn-secondary btn-link" id="cancel-reset-button">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
